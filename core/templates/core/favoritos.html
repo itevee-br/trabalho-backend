@@ -1,0 +1,6 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Meus favoritos</h2>
+{% for c in conteudos %}{% include 'core/_card.html' %}
+{% empty %}<p>Você ainda não favoritou nada.</p>{% endfor %}
+{% endblock %}

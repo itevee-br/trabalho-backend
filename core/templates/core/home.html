@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Eventos e cursos gratuitos na região metropolitana de BH</h2>
+<form method="get" class="card filtros">
+  <div><label>Buscar</label><input name="q" value="{{ filtros.q }}" placeholder="título ou descrição"></div>
+  <div><label>Tipo</label><select name="tipo">
+    <option value="">Todos</option>
+    <option value="evento" {% if filtros.tipo == 'evento' %}selected{% endif %}>Eventos</option>
+    <option value="curso" {% if filtros.tipo == 'curso' %}selected{% endif %}>Cursos</option></select></div>
+  <div><label>Categoria</label><select name="categoria"><option value="">Todas</option>
+    {% for v, n in categorias %}<option value="{{ v }}" {% if filtros.categoria == v %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+  <div><label>Cidade</label><select name="cidade"><option value="">Todas</option>
+    {% for ci in cidades %}<option value="{{ ci.pk }}" {% if filtros.cidade == ci.pk|stringformat:"s" %}selected{% endif %}>{{ ci.nome }}</option>{% endfor %}</select></div>
+  <div><button>Filtrar</button> <a class="btn sec" href="{% url 'home' %}">Limpar</a></div>
+</form>
+{% for c in conteudos %}
+  {% include 'core/_card.html' %}
+{% empty %}<p>Nenhum conteúdo encontrado.</p>{% endfor %}
+{% endblock %}

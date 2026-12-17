@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}IFMG Conecta{% endblock %}</title>
+<style>
+  :root { --verde:#00513f; --lima:#b9e30f; --bg:#f4f7f5; --txt:#1b2b26; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,Segoe UI,Arial,sans-serif; background:var(--bg); color:var(--txt); }
+  header { background:var(--verde); color:#fff; padding:.8rem 1.2rem; display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; }
+  header a { color:#fff; text-decoration:none; margin-right:1rem; }
+  header .logo { font-weight:800; font-size:1.3rem; } header .logo span { color:var(--lima); }
+  main { max-width:960px; margin:1.5rem auto; padding:0 1rem; }
+  .card { background:#fff; border-radius:10px; padding:1rem 1.2rem; margin-bottom:1rem; box-shadow:0 1px 4px #0001; }
+  .tag { display:inline-block; background:var(--verde); color:#fff; border-radius:99px; padding:.1rem .7rem; font-size:.8rem; margin-right:.3rem; }
+  .tag.curso { background:#6b8e00; }
+  .btn, button { background:var(--verde); color:#fff; border:0; border-radius:6px; padding:.45rem .9rem; cursor:pointer; text-decoration:none; font-size:.95rem; display:inline-block; }
+  .btn.sec, button.sec { background:#e3ebe7; color:var(--txt); }
+  .btn.perigo, button.perigo { background:#b3261e; }
+  input, select, textarea { padding:.4rem; border:1px solid #bbb; border-radius:6px; width:100%; font:inherit; }
+  .filtros { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.6rem; align-items:end; }
+  form p { margin:.6rem 0; } label { font-weight:600; display:block; margin-bottom:.2rem; }
+  .msg { padding:.7rem 1rem; border-radius:6px; margin-bottom:.8rem; background:#e3f6d0; border-left:5px solid var(--lima); }
+  .msg.error { background:#fde4e1; border-color:#b3261e; }
+  table { width:100%; border-collapse:collapse; } td,th { padding:.5rem; border-bottom:1px solid #e5e5e5; text-align:left; }
+  .errorlist { color:#b3261e; list-style:none; padding:0; margin:.2rem 0; } .helptext { font-size:.8rem; color:#666; }
+  form.inline { display:inline; }
+  .cal th { text-align:center; background:var(--verde); color:#fff; }
+  .cal td { vertical-align:top; height:90px; width:14.28%; border:1px solid #e5e5e5; padding:.25rem; font-size:.8rem; }
+  .cal td.fora { background:#f0f0f0; color:#aaa; } .cal td.hoje { background:#f1fbd0; outline:2px solid var(--lima); }
+  .cal .ev { display:block; background:var(--verde); color:#fff; border-radius:4px; padding:1px 4px; margin-top:2px; text-decoration:none; }
+  .nao-lida { border-left:5px solid var(--lima); font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="{% url 'home' %}">IFMG <span>CONECTA</span></a>
+  <nav>
+    <a href="{% url 'home' %}">Início</a>
+    <a href="{% url 'calendario' %}">Calendário</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'favoritos' %}">Meus favoritos</a>
+      <a href="{% url 'notificacoes' %}">🔔{% if n_nao_lidas %} <b style="background:var(--lima);color:#000;border-radius:99px;padding:0 .5rem">{{ n_nao_lidas }}</b>{% endif %}</a>
+      <a href="{% url 'painel' %}">{% if user.is_staff %}Gerenciar tudo{% else %}Meus conteúdos{% endif %}</a>
+      <form class="inline" method="post" action="{% url 'logout' %}">{% csrf_token %}
+        <button class="sec">Sair ({{ user.username }})</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Entrar</a><a href="{% url 'cadastro' %}">Criar conta</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

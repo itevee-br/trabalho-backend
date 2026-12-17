@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<a href="{% url 'home' %}">← Voltar</a>
+{% include 'core/_card.html' %}
+<div class="card">
+  <p>{{ c.descricao }}</p>
+  {% if c.tipo == 'Evento' %}<p><b>Data:</b> {{ c.data|date:"d/m/Y" }}<br><b>Local:</b> {{ c.local }}</p>
+  {% elif c.tipo == 'Curso' %}<p><b>Carga horária:</b> {{ c.carga_horaria }}h<br><b>Link:</b> <a href="{{ c.link }}" target="_blank" rel="noopener">{{ c.link }}</a></p>{% endif %}
+</div>
+<div class="card">
+  <h3>Comentários ({{ comentarios|length }})</h3>
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'comentar' c.pk %}">{% csrf_token %}{{ form.as_p }}<button>Publicar comentário</button></form>
+  {% else %}
+  <p><a href="{% url 'login' %}?next={{ request.path }}">Entre</a> ou <a href="{% url 'cadastro' %}">crie uma conta</a> para comentar.</p>
+  {% endif %}
+</div>
+{% for com in comentarios %}
+<div class="card">
+  <b>{{ com.autor.username }}</b> <small>· {{ com.criado_em|date:"d/m/Y H:i" }}</small>
+  <p style="margin:.4rem 0 .2rem; white-space:pre-line">{{ com.texto }}</p>
+  {% if user.is_staff or user == com.autor or user == c.organizador %}
+  <form method="post" action="{% url 'comentario_excluir' com.pk %}" class="inline">{% csrf_token %}<button class="sec">Excluir</button></form>
+  {% endif %}
+</div>
+{% empty %}<p>Seja o primeiro a comentar.</p>{% endfor %}
+{% endblock %}

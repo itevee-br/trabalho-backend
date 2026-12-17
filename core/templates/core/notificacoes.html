@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Notificações</h2>
+{% for n in notificacoes %}
+<div class="card {% if not n.lida %}nao-lida{% endif %}">
+  <span class="tag" style="background:#555">{{ n.get_tipo_display }}</span>
+  {{ n.mensagem }}
+  {% if n.conteudo %}<a href="{% url 'detalhe' n.conteudo_id %}">ver</a>{% endif %}
+  <br><small>{{ n.criada_em|date:"d/m/Y H:i" }}</small>
+</div>
+{% empty %}<p>Nenhuma notificação por enquanto.</p>{% endfor %}
+{% endblock %}

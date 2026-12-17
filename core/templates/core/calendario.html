@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Calendário de eventos</h2>
+<form method="get" class="card" style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">
+  <a class="btn sec" href="?ano={{ anterior.year }}&mes={{ anterior.month }}&cidade={{ cidade }}">←</a>
+  <b style="min-width:11rem;text-align:center">{{ mes_nome }} de {{ ano }}</b>
+  <a class="btn sec" href="?ano={{ proximo.year }}&mes={{ proximo.month }}&cidade={{ cidade }}">→</a>
+  <input type="hidden" name="ano" value="{{ ano }}"><input type="hidden" name="mes" value="{{ mes }}">
+  <select name="cidade" style="width:auto"><option value="">Todas as cidades</option>
+    {% for ci in cidades %}<option value="{{ ci.pk }}" {% if cidade == ci.pk|stringformat:"s" %}selected{% endif %}>{{ ci.nome }}</option>{% endfor %}</select>
+  <button>Filtrar</button> <a class="btn sec" href="{% url 'calendario' %}">Hoje</a>
+</form>
+<div class="card" style="overflow-x:auto">
+<table class="cal">
+  <tr><th>Dom</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th></tr>
+  {% for semana in semanas %}<tr>
+    {% for dia, evs, do_mes in semana %}
+    <td class="{% if not do_mes %}fora{% endif %} {% if dia == hoje %}hoje{% endif %}">
+      {{ dia.day }}
+      {% for e in evs %}<a class="ev" href="{% url 'detalhe' e.pk %}" title="{{ e.local }}">{{ e.titulo }}</a>{% endfor %}
+    </td>{% endfor %}
+  </tr>{% endfor %}
+</table>
+</div>
+<p>{{ total }} evento(s) neste mês. Cursos não aparecem aqui porque não têm data.</p>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>{% if user.is_staff %}Todos os conteúdos{% else %}Meus conteúdos{% endif %}</h2>
+<p><a class="btn" href="{% url 'evento_criar' %}">+ Novo evento</a> <a class="btn" href="{% url 'curso_criar' %}">+ Novo curso</a></p>
+<div class="card"><table>
+<tr><th>Tipo</th><th>Título</th><th>Cidade</th><th>Organizador</th><th>Ações</th></tr>
+{% for c in conteudos %}{% with e=c.especifico %}
+<tr><td>{{ e.tipo }}</td><td>{{ c.titulo }}</td><td>{{ c.cidade.nome }}</td><td>{{ c.organizador.username|default:"-" }}</td><td>
+  <a class="btn sec" href="{% if e.tipo == 'Evento' %}{% url 'evento_editar' c.pk %}{% else %}{% url 'curso_editar' c.pk %}{% endif %}">Editar</a>
+  <a class="btn perigo" href="{% url 'conteudo_excluir' c.pk %}">Excluir</a></td></tr>
+{% endwith %}{% empty %}<tr><td colspan="5">Nada cadastrado.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

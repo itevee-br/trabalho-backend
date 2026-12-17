@@ -1,0 +1,29 @@
+# Ambiente virtual
+venv/
+.venv/
+env/
+
+# Cache e arquivos compilados do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+
+# Banco de dados local (remova a linha abaixo se quiser subir o SQLite com dados de teste)
+db.sqlite3
+db.sqlite3-journal
+
+# Arquivos de mídia/upload enviados localmente (opcional - descomente se não quiser subir)
+# media/
+
+# Configurações de editores e IDE
+.vscode/
+.idea/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

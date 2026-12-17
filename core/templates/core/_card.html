@@ -1,0 +1,13 @@
+<div class="card">
+  <span class="tag {% if c.tipo == 'Curso' %}curso{% endif %}">{{ c.tipo }}</span>
+  <span class="tag" style="background:#555">{{ c.get_categoria_display }}</span>
+  <span class="tag" style="background:#888">{{ c.cidade.nome }}</span>
+  <h3 style="margin:.6rem 0 .2rem"><a href="{% url 'detalhe' c.pk %}">{{ c.titulo }}</a></h3>
+  <p style="margin:.2rem 0 .6rem">{{ c.exibir_detalhes }}</p>
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'alternar_favorito' c.pk %}" class="inline">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="{% if not c.favorito %}sec{% endif %}">{% if c.favorito %}♥ Remover dos favoritos{% else %}♡ Favoritar{% endif %}</button>
+  </form>
+  {% endif %}
+</div>
