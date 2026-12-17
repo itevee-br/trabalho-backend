@@ -12,9 +12,9 @@ __pycache__/
 .env
 .env.*
 
-# Banco de dados local (remova a linha abaixo se quiser subir o SQLite com dados de teste)
-db.sqlite3
-db.sqlite3-journal
+# Banco de dados local
+#db.sqlite3
+#db.sqlite3-journal
 
 # Arquivos de mídia/upload enviados localmente (opcional - descomente se não quiser subir)
 # media/
